@@ -1,25 +1,3 @@
-"""Random Password Generator.
-
-Implements the Software Design Specification (Python 3.12, tkinter, Windows 11).
-Nothing is stored, logged or written to disk.
-
-Layers (SDS 3.1) and components (SDS 3.2):
-    PasswordApp        - tkinter window (presentation layer)
-    StrengthBar        - Appendix B colour scale shown in the window
-    InputValidator     - validate(length, sets)
-    CharacterPool      - build_pool(sets)
-    PasswordGenerator  - generate(length, pool)   (only class that uses `secrets`)
-    EntropyCalculator  - entropy(length, pool_size), strength_label(bits)
-    ClipboardHandler   - copy(password)
-    PasswordLog        - passwords saved when Copy is clicked, with time and purpose
-    LogWindow          - the "Logs" window that lists the saved passwords
-
-NOTE: the original SDS (R-06) says passwords are not stored. This version adds a
-log of COPIED passwords on request. Clicking Copy asks what the password is for,
-then saves Timestamp, Purpose and Password as one row of LOG_FILE (a CSV file
-with a header row). The log is plain text, so anyone who can open that file can
-read the passwords.
-"""
 
 import csv
 import math
